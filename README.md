@@ -1,7 +1,12 @@
-![Glassmorphism Signup form](https://github.com/creatoraashu/GLassmorphism-Sign-Up-Page/assets/130897584/cf6a6603-7e9c-486a-9a34-8ace1ffe66fe)
+![Animated preview: a character hops between glass bubbles as the sign-up form is filled in](assets/preview.gif)
 
 # GLassmorphism-Sign-Up-Page
-Animated GLassmorphism Sign Up Page using HTML &amp; CSS.
+Animated GLassmorphism Sign Up Page using HTML, CSS &amp; JavaScript.
+
+- A character hops to another glass bubble each time a field is filled in correctly.
+- Its face reacts: a smile for a valid entry, a frown for an invalid one, and covered eyes while the password is typed.
+- Checks: name has at least 2 letters, email looks like an address, phone has 10 to 13 digits, password has at least 8 characters.
+- This is a front-end demo, so nothing is sent or stored.
 
 ---
 

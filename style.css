@@ -1,80 +1,349 @@
-body{
-    display: grid;
-    height: 100vh;
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
-    place-items: center;
-    background: 
-    linear-gradient(90deg,
-    rgb(11, 0, 36) 0%,
-    rgba(69, 69, 255, 1) 38%,
-    rgba(0, 212, 255, 1) 100%);
+    min-height: 100vh;
+    background: linear-gradient(90deg, #4a0d63 0%, #b23cff 34%, #1717ff 87%, #0a2bff 100%);
+    font-family: "Times New Roman", Times, serif;
 }
 
-.form{
-    z-index: 1;
-    border-radius: 20px;
+.scene {
     position: relative;
-    padding: 20px;
+    display: grid;
+    place-items: center;
+    min-height: max(100vh, 720px);
+    overflow: hidden;
+}
+
+.form {
+    z-index: 1;
+    width: 410px;
+    padding: 24px 52px 6px;
+    text-align: center;
+    color: white;
+    border-radius: 22px;
     background: rgba(255, 255, 255, 0.1);
-    border-top: 1px solid
-     rgba(255, 255, 255, 0.5);
-    border-left: 1px solid
-     rgba(255, 255, 255, 0.3);
-    border-right: 1px solid
-     rgba(255, 255, 255, 0.3);
-    border-bottom: 1px solid
-     rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-top-color: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(12px);
-    box-shadow: 0 26px 42px
-    rgba(0, 0, 0, 0.1);
-    width: 20em;
+    box-shadow: 0 26px 42px rgba(0, 0, 0, 0.1);
+}
+
+input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    margin-bottom: 22px;
+    padding: 0 11px;
+    color: white;
+    font-size: 17px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid transparent;
+    border-top-color: rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
     color: white;
 }
 
-input{
-    border: none;
-    background: 
-    rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    border-top: 1px solid
-    rgba(255, 255, 255, 0.2);
-    box-shadow: 0, 13px 21px
-    rgba(0, 0, 0, 0.05);
-    margin-bottom: 20px;
-    height: 40px;
-    width: 80%;
-    color: white;
-    padding-left: 10px;
+input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
 }
 
-input::placeholder{
-    color: white;
-    font-size: 15px;
+input.ok {
+    border-color: #7dffb3;
+    box-shadow: 0 0 10px rgba(125, 255, 179, 0.45);
 }
 
-.button{
-    background-color: #0909e7;
+input.bad {
+    border-color: #ffd0d0;
+    box-shadow: 0 0 10px rgba(255, 90, 120, 0.8);
 }
 
-.button:hover{
-    background-color: red;
+.button {
+    height: 45px;
+    margin-bottom: 0;
+    background: #9100f0;
+    cursor: pointer;
 }
 
-.circle{
+.button:hover {
+    background: #7300c4;
+}
+
+p {
+    font-size: 18px;
+}
+
+#status {
+    min-height: 2.4em;
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+/* ---------- glass bubbles ---------- */
+
+.bubble {
     position: absolute;
-    height: 120px;
-    width: 120px;
+    z-index: 2;
+    width: var(--size);
+    height: var(--size);
     border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 22% 11% at 34% 20%, rgba(255, 255, 255, 0.75), transparent 100%),
+        radial-gradient(circle at 50% 45%, var(--tint) 45%, rgba(255, 255, 255, 0.12) 72%, var(--tint) 100%);
+    box-shadow:
+        inset 0 -12px 22px rgba(215, 205, 255, 0.65),
+        inset 10px 4px 18px rgba(255, 255, 255, 0.2),
+        inset 0 0 3px rgba(255, 255, 255, 0.8),
+        -10px 14px 22px rgba(10, 0, 50, 0.35);
 }
 
-.circleLeft{
-    top: -55px;
-    left: -50px;
-    background-color: #44c9ff;
+.bubble.landed {
+    animation: bounce 0.4s ease-out;
 }
 
-.circleRight{
-    margin-top: -50px;
-    left: 290px;
-    background-color: #00006f;
+@keyframes bounce {
+    35% {
+        transform: translateY(9px) scale(1.04, 0.95);
+    }
+}
+
+.b0 {
+    --size: 136px;
+    --tint: rgba(50, 90, 255, 0.85);
+    left: calc(50% - 315px);
+    top: 140px;
+}
+
+.b1 {
+    --size: 240px;
+    --tint: rgba(80, 15, 120, 0.65);
+    left: max(20px, calc(50% - 615px));
+    bottom: 30px;
+}
+
+.b2 {
+    --size: 136px;
+    --tint: rgba(55, 0, 100, 0.85);
+    left: calc(50% + 175px);
+    bottom: 40px;
+}
+
+.b3 {
+    --size: 240px;
+    --tint: rgba(20, 20, 235, 0.75);
+    right: max(20px, calc(50% - 615px));
+    top: 140px;
+}
+
+/* ---------- character ---------- */
+
+.buddy {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 90px;
+    height: 120px;
+    pointer-events: none;
+}
+
+.buddy svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.body {
+    transform-origin: 45px 118px;
+    animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.015, 0.975);
+    }
+}
+
+.limb {
+    fill: none;
+    stroke: #ffd2b0;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.leg {
+    stroke: #2a1a5e;
+}
+
+.shirt {
+    fill: #ffcf33;
+}
+
+.head,
+.hands circle {
+    fill: #ffd2b0;
+}
+
+.hands circle {
+    stroke: #d99a77;
+    stroke-width: 1.5;
+}
+
+.hair,
+.eyes-open {
+    fill: #35175c;
+}
+
+.eyes-open {
+    transform-origin: 45px 31px;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    96% {
+        transform: scaleY(0.1);
+    }
+}
+
+.cheek {
+    fill: #ff7d9c;
+    opacity: 0.45;
+}
+
+.eyes-happy path,
+.brow,
+.mouth {
+    fill: none;
+    stroke: #35175c;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+.m-watch {
+    fill: #35175c;
+}
+
+.m-happy {
+    fill: #7a1f4d;
+    stroke-linejoin: round;
+}
+
+.brow {
+    transition: transform 0.2s;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Which face and arms show for each mood */
+.mouth,
+.eyes-happy,
+.arms-up,
+.hands {
+    display: none;
+}
+
+[data-mood="idle"] .m-idle,
+[data-mood="shy"] .m-idle,
+[data-mood="watch"] .m-watch,
+[data-mood="happy"] .m-happy,
+[data-mood="party"] .m-happy,
+[data-mood="sad"] .m-sad {
+    display: inline;
+}
+
+[data-mood="happy"] .eyes-happy,
+[data-mood="party"] .eyes-happy,
+[data-mood="party"] .arms-up,
+.jumping .arms-up,
+[data-mood="shy"] .hands {
+    display: inline;
+}
+
+[data-mood="happy"] .eyes-open,
+[data-mood="party"] .eyes-open,
+[data-mood="party"] .arms-down,
+.jumping .arms-down,
+[data-mood="shy"] .arms-down,
+[data-mood="shy"] .arms-up {
+    display: none;
+}
+
+[data-mood="sad"] .brow-l {
+    transform: rotate(-18deg);
+}
+
+[data-mood="sad"] .brow-r {
+    transform: rotate(18deg);
+}
+
+[data-mood="watch"] .brows {
+    transform: translateY(-3px);
+}
+
+[data-mood="party"]:not(.jumping) .body {
+    animation: cheer 0.55s ease-in-out infinite;
+}
+
+@keyframes cheer {
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+/* ---------- small screens: bubbles line up above the card ---------- */
+
+@media (max-width: 979px) {
+    .scene {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 0 12px 24px;
+    }
+
+    .bubbles {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        width: min(100%, 440px);
+        padding-top: 108px;
+        margin-bottom: 20px;
+    }
+
+    .bubble {
+        --size: min(19vw, 84px);
+        position: static;
+    }
+
+    .b1,
+    .b3 {
+        margin-top: 18px;
+    }
+
+    .form {
+        width: min(100%, 410px);
+        padding-inline: 28px;
+    }
+
+    .buddy {
+        width: 68px;
+        height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .buddy *,
+    .bubble {
+        animation: none !important;
+    }
 }
